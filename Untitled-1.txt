@@ -1,0 +1,143 @@
+[YogaFlow](http://localhost:3000/)
+[Home](http://localhost:3000/)
+[Programs](http://localhost:3000/programs)
+[Instructors](http://localhost:3000/instructors)
+[Pricing](http://localhost:3000/pricing)
+[Blog](http://localhost:3000/blog)
+[Log In](http://localhost:3000/login)
+[Start Free Trial](http://localhost:3000/register)
+
+# Transform Your Body & Mind Through Yoga
+
+Expert-led programs for every level. Build strength, improve flexibility, and find inner peace with structured courses designed by world-class yoga instructors.
+[Explore Programs](http://localhost:3000/programs)
+[View Pricing](http://localhost:3000/pricing)
+
+## Why Choose YogaFlow
+
+Everything you need to build a consistent yoga practice and transform your life.
+
+### Expert-Led Video Lessons
+Learn from certified yoga instructors with years of teaching experience.
+
+### Supportive Community
+Join thousands of practitioners on their wellness journey together.
+
+### Earn Certificates
+Complete programs and receive certificates to mark your achievements.
+
+### Learn at Your Pace
+Access lessons anytime, anywhere. Track your progress and resume where you left off.
+
+## Popular Programs
+
+Structured courses designed to help you achieve your wellness goals at your own pace.
+[15-Day Beginner Yoga15 Days4.92,400 students enrolled](http://localhost:3000/programs/15-day-beginner-yoga)
+
+### 15-Day Beginner Yoga
+2,400 students enrolled
+[30-Day Weight Loss30 Days4.81,850 students enrolled](http://localhost:3000/programs/30-day-weight-loss)
+
+### 30-Day Weight Loss
+1,850 students enrolled
+[21-Day Flexibility21 Days4.93,100 students enrolled](http://localhost:3000/programs/21-day-flexibility)
+
+### 21-Day Flexibility
+3,100 students enrolled
+[Meditation Essentials14 Days4.71,200 students enrolled](http://localhost:3000/programs/meditation-essentials)
+
+### Meditation Essentials
+1,200 students enrolled
+[View All Programs](http://localhost:3000/programs)
+
+## Learn from the Best
+Our lead instructor brings over 15 years of experience in Hatha, Vinyasa, and Meditation. With certifications from the Yoga Alliance and a passion for holistic wellness, every lesson is crafted to guide you safely through your practice.
+15+
+Years Experience
+5K+
+Students Taught
+200+
+Video Lessons
+
+## Student Success Stories
+Real transformations from our community of practitioners.
+“I never thought I could stick to a yoga routine, but this program made it so easy. The structured lessons are perfect for beginners.”
+Priya Sharma
+15-Day Beginner Yoga
+“Lost 6 kg in 30 days! The combination of yoga flows and dietary tips was exactly what I needed to kickstart my fitness journey.”
+Rahul Verma
+30-Day Weight Loss
+“My flexibility has improved dramatically. I can finally touch my toes! The progress tracking kept me motivated every single day.”
+Ananya Desai
+21-Day Flexibility
+
+## Simple, Transparent Pricing
+Choose the plan that fits your practice. Cancel anytime.
+
+### Starter
+Free
+Get started with free introductory lessons.
+- 3 free beginner lessons
+- Community access
+- Basic progress tracking
+[Start Free](http://localhost:3000/pricing)
+
+### Pro
+₹999/mo
+Full access to all programs and live classes.
+- All programs included
+- Live yoga classes
+- Downloadable guides
+- Certificates on completion
+- Priority support
+[Get Pro](http://localhost:3000/pricing)
+
+### Lifetime
+₹9,999
+One-time payment, lifetime access.
+- Everything in Pro
+- Lifetime access
+- Early access to new programs
+- 1-on-1 instructor session
+- Premium community
+[Go Lifetime](http://localhost:3000/pricing)
+
+## Frequently Asked Questions
+Everything you need to know about YogaFlow.
+
+## Stay on Your Mat
+Get weekly yoga tips, new program announcements, and exclusive wellness content delivered to your inbox.
+No spam, ever. Unsubscribe anytime.
+[YogaFlow](http://localhost:3000/)
+Transform your body and mind with expert-led yoga programs, personalized learning paths, and a supportive community.
+
+#### Platform
+- [All Programs](http://localhost:3000/programs)
+- [Instructors](http://localhost:3000/instructors)
+- [Pricing](http://localhost:3000/pricing)
+- [Blog](http://localhost:3000/blog)
+[All Programs](http://localhost:3000/programs)
+[Instructors](http://localhost:3000/instructors)
+[Pricing](http://localhost:3000/pricing)
+[Blog](http://localhost:3000/blog)
+
+#### Programs
+- [Beginner Yoga](http://localhost:3000/programs?type=beginner)
+- [Weight Loss](http://localhost:3000/programs?type=weight-loss)
+- [Flexibility](http://localhost:3000/programs?type=flexibility)
+- [Meditation](http://localhost:3000/programs?type=meditation)
+[Beginner Yoga](http://localhost:3000/programs?type=beginner)
+[Weight Loss](http://localhost:3000/programs?type=weight-loss)
+[Flexibility](http://localhost:3000/programs?type=flexibility)
+[Meditation](http://localhost:3000/programs?type=meditation)
+
+#### Support
+- [FAQ](http://localhost:3000/faq)
+- [Contact Us](http://localhost:3000/contact)
+- [Privacy Policy](http://localhost:3000/privacy)
+- [Terms of Service](http://localhost:3000/terms)
+[FAQ](http://localhost:3000/faq)
+[Contact Us](http://localhost:3000/contact)
+[Privacy Policy](http://localhost:3000/privacy)
+[Terms of Service](http://localhost:3000/terms)
+© 2026 YogaFlow. All rights reserved.

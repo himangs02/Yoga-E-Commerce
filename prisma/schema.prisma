@@ -1,7 +1,3 @@
-// ─────────────────────────────────────────────
-// Yoga Learning Platform — Prisma Schema
-// ─────────────────────────────────────────────
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -11,11 +7,15 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ── Enums ──────────────────────────────────────
-
 enum Role {
-  USER
+  STUDENT
   ADMIN
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
 }
 
 enum ProgramType {
@@ -41,104 +41,121 @@ enum EnrollmentStatus {
   CANCELLED
 }
 
-// ── Models ─────────────────────────────────────
-
 model User {
-  id            String         @id @default(cuid())
-  name          String
-  email         String         @unique
-  passwordHash  String
-  avatar        String?
-  role          Role           @default(USER)
+  id           String  @id @default(cuid())
+  name         String
+  email        String  @unique
+  passwordHash String
+  avatar       String?
+  role         Role    @default(STUDENT)
 
-  enrollments   Enrollment[]
-  payments      Payment[]
-  progress      Progress[]
-  certificates  Certificate[]
+  enrollments  Enrollment[]
+  payments     Payment[]
+  progress     Progress[]
+  certificates Certificate[]
+  reviews      Review[]
+  cart         Cart?
 
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Instructor {
-  id          String    @id @default(cuid())
-  name        String
-  slug        String    @unique
-  bio         String?   @db.Text
-  avatarUrl   String?
-  speciality  String?
+  id         String  @id @default(cuid())
+  name       String
+  slug       String  @unique
+  bio        String? @db.Text
+  avatarUrl  String?
+  speciality String?
 
-  programs    Program[]
-  lessons     Lesson[]
+  programs Program[]
+  lessons  Lesson[]
 
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Program {
-  id            String           @id @default(cuid())
-  title         String
-  slug          String           @unique
-  description   String           @db.Text
-  type          ProgramType
-  durationDays  Int
-  price         Float
-  thumbnailUrl  String?
-  isActive      Boolean          @default(true)
+  id          String @id @default(cuid())
+  title       String
+  slug        String @unique
+  description String @db.Text
 
-  instructorId  String?
-  instructor    Instructor?      @relation(fields: [instructorId], references: [id])
+  type       ProgramType
+  difficulty Difficulty  @default(BEGINNER)
 
-  lessons       Lesson[]
-  enrollments   Enrollment[]
-  certificates  Certificate[]
+  durationDays Int
+  price        Float
 
-  createdAt     DateTime         @default(now())
-  updatedAt     DateTime         @updatedAt
+  thumbnailUrl    String?
+  bannerUrl       String?
+  previewVideoUrl String?
+
+  benefits Json?
+
+  isActive Boolean @default(true)
+
+  instructorId String?
+  instructor   Instructor? @relation(fields: [instructorId], references: [id])
+
+  lessons      Lesson[]
+  enrollments  Enrollment[]
+  certificates Certificate[]
+  reviews      Review[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([instructorId])
 }
 
 model Lesson {
-  id            String     @id @default(cuid())
-  title         String
-  description   String?    @db.Text
-  videoUrl      String
-  durationSec   Int        @default(0)
-  orderIndex    Int
-  isFree        Boolean    @default(false)
+  id          String  @id @default(cuid())
+  title       String
+  description String? @db.Text
 
-  programId     String
-  program       Program    @relation(fields: [programId], references: [id], onDelete: Cascade)
+  videoUrl    String?
+  durationSec Int     @default(0)
 
-  instructorId  String?
-  instructor    Instructor? @relation(fields: [instructorId], references: [id])
+  orderIndex Int
+  isFree     Boolean @default(false)
 
-  progress      Progress[]
+  scheduledAt DateTime?
+  meetingLink String?
 
-  createdAt     DateTime   @default(now())
-  updatedAt     DateTime   @updatedAt
+  programId String
+  program   Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  instructorId String?
+  instructor   Instructor? @relation(fields: [instructorId], references: [id])
+
+  progress Progress[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([programId])
   @@index([instructorId])
 }
 
 model Enrollment {
-  id            String           @id @default(cuid())
-  status        EnrollmentStatus @default(ACTIVE)
+  id String @id @default(cuid())
 
-  userId        String
-  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status EnrollmentStatus @default(ACTIVE)
 
-  programId     String
-  program       Program          @relation(fields: [programId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  payments      Payment[]
+  programId String
+  program   Program @relation(fields: [programId], references: [id], onDelete: Cascade)
 
-  startedAt     DateTime         @default(now())
-  expiresAt     DateTime?
-  createdAt     DateTime         @default(now())
-  updatedAt     DateTime         @updatedAt
+  payments Payment[]
+
+  startedAt DateTime  @default(now())
+  expiresAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@unique([userId, programId])
   @@index([userId])
@@ -146,38 +163,41 @@ model Enrollment {
 }
 
 model Payment {
-  id            String        @id @default(cuid())
-  razorpayId    String        @unique
-  amountCents   Int
-  currency      String        @default("INR")
-  status        PaymentStatus @default(PENDING)
+  id String @id @default(cuid())
 
-  userId        String
-  user          User          @relation(fields: [userId], references: [id])
+  razorpayId  String @unique
+  amountCents Int
 
-  enrollmentId  String
-  enrollment    Enrollment    @relation(fields: [enrollmentId], references: [id])
+  currency String        @default("INR")
+  status   PaymentStatus @default(PENDING)
 
-  createdAt     DateTime      @default(now())
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  enrollmentId String
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id])
+
+  createdAt DateTime @default(now())
 
   @@index([userId])
   @@index([enrollmentId])
 }
 
 model Progress {
-  id            String    @id @default(cuid())
-  watchedSec    Int       @default(0)
-  completed     Boolean   @default(false)
-  completedAt   DateTime?
+  id String @id @default(cuid())
 
-  userId        String
-  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  watchedSec  Int       @default(0)
+  completed   Boolean   @default(false)
+  completedAt DateTime?
 
-  lessonId      String
-  lesson        Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  lessonId String
+  lesson   Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@unique([userId, lessonId])
   @@index([userId])
@@ -185,18 +205,78 @@ model Progress {
 }
 
 model Certificate {
-  id          String   @id @default(cuid())
-  pdfUrl      String
+  id String @id @default(cuid())
 
-  userId      String
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pdfUrl String
 
-  programId   String
-  program     Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  issuedAt    DateTime @default(now())
+  programId String
+  program   Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  issuedAt DateTime @default(now())
 
   @@unique([userId, programId])
   @@index([userId])
+  @@index([programId])
+}
+
+model Review {
+  id String @id @default(cuid())
+
+  rating  Int
+  comment String? @db.Text
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  programId String
+  program   Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([programId])
+}
+
+model Coupon {
+  id String @id @default(cuid())
+
+  code     String @unique
+  discount Int
+
+  active Boolean @default(true)
+
+  expiresAt DateTime?
+
+  createdAt DateTime @default(now())
+}
+
+model Cart {
+  id String @id @default(cuid())
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  items CartItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CartItem {
+  id String @id @default(cuid())
+
+  cartId String
+  cart   Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+
+  programId String
+  program   Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([cartId, programId])
+  @@index([cartId])
   @@index([programId])
 }

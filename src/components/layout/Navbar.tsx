@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
+import CartDrawer from "../cart/CartDrawer";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -44,6 +45,7 @@ export default function Navbar() {
           >
             Start Free Trial
           </Link>
+          <CartDrawer />
         </div>
 
         {/* Mobile Menu Button */}

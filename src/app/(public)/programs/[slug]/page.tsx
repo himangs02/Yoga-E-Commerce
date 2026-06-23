@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { Clock, BookOpen } from "lucide-react";
 import Link from "next/link";
+import AddToCartButton from "@/components/programs/AddToCartButton";
+import { Button } from "@/components/ui/button";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -87,12 +89,19 @@ export default async function ProgramDetailPage({ params }: Props) {
               {program._count.enrollments.toLocaleString()} students enrolled
             </p>
 
-            <Link
-              href={`/pricing`}
-              className="mt-8 inline-block px-8 py-4 bg-primary text-primary-foreground rounded-xl font-medium hover:bg-primary/90 transition-colors"
-            >
-              Enroll Now
-            </Link>
+            <div className="mt-8 flex items-center gap-4">
+              <AddToCartButton 
+                program={{
+                  id: program.id,
+                  title: program.title,
+                  price: program.price,
+                  thumbnailUrl: program.thumbnailUrl
+                }} 
+              />
+              <Button asChild variant="secondary" className="w-full flex gap-2">
+                <Link href="/cart">Go to Cart</Link>
+              </Button>
+            </div>
           </div>
         </div>
 
